@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%97%A3%3C/text%3E%3C/svg%3E">
+<title>Communication Library</title>
+<meta name="claude:search" content="A personal communication-skills study app with 17 tabs. Each skill is a checklist item with buttons to search the web or find videos. Covers listening, voice, body language, networking, boundaries, negotiation, executive presence, etiquette and more. Elegant warm look: gold on espresso over a candlelit living-room photo background, light and dark modes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Lora:wght@400;600&display=swap">
+<style>
+:root{--img:url(bg.jpg);--bg:#E7DCCB;--o1:rgba(240,230,214,.5);--o2:rgba(240,230,214,.88);--card:rgba(255,251,244,.84);--ink:#2B1F16;--mut:#6B5946;--line:rgba(120,92,60,.28);--ac:#8A6330;--acs:rgba(205,166,107,.24);--am:#8A6330;--ams:rgba(205,166,107,.2);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140E09;--o1:rgba(20,13,8,.5);--o2:rgba(20,13,8,.86);--card:rgba(36,26,18,.8);--ink:#F2E8D9;--mut:#BFAC93;--line:rgba(205,166,107,.3);--ac:#E3C28A;--acs:rgba(205,166,107,.16);--am:#E3C28A;--ams:rgba(205,166,107,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140E09;--o1:rgba(20,13,8,.5);--o2:rgba(20,13,8,.86);--card:rgba(36,26,18,.8);--ink:#F2E8D9;--mut:#BFAC93;--line:rgba(205,166,107,.3);--ac:#E3C28A;--acs:rgba(205,166,107,.16);--am:#E3C28A;--ams:rgba(205,166,107,.12);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif}
+#bg{position:fixed;inset:0;z-index:-1;background:var(--img) center/cover no-repeat}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--o1),var(--o2) 60%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);backdrop-filter:blur(12px);z-index:10}
+h1,h2,h3,.big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.15}
+header{text-align:center;padding:34px 18px 18px;max-width:820px;margin:0 auto}
+.ico{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;background:var(--img) center/cover;border:2px solid var(--ac);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+h1{font-size:clamp(27px,7.4vw,42px);letter-spacing:.16em;text-transform:uppercase}
+.rule{width:96px;height:1px;background:var(--ac);margin:14px auto}
+header p{margin:0;font:italic 500 clamp(19px,4.6vw,23px)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);backdrop-filter:blur(14px);border-block:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px 12px;scrollbar-width:thin}
+nav button{font:inherit;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;margin-right:8px;cursor:pointer}
+nav button[aria-selected="true"]{background:linear-gradient(135deg,#EBCF98,#C59656);border-color:transparent;color:#2A1D10;font-weight:600}
+nav small{opacity:.75;margin-left:6px}
+main{max-width:820px;margin:0 auto;padding:20px 14px 80px}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.top h2{font-size:34px;flex:1 1 220px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#EBCF98,#C59656)}
+.area,.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.area h3,.card h3{font-size:25px}
+.note{border-left:3px solid var(--ac);background:var(--ams);border-radius:0 14px 14px 0;padding:11px 15px;margin:12px 0;font:italic 500 20px/1.45 "Cormorant Garamond",Georgia,serif}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.row label{flex:1;display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-width:0}
+.row input{width:22px;height:22px;accent-color:var(--ac);flex:none;margin-top:3px}
+.row.d span{text-decoration:line-through;color:var(--mut)}
+.btns{display:flex;gap:6px;flex:none}
+a.b,button.b{font:inherit;font-size:12px;text-decoration:none;color:var(--ac);background:var(--acs);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+a.b{width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+a.b:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.ah{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.card p{margin:10px 0}
+.big{font-size:27px;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+.grid button{font:inherit;text-align:left;background:var(--acs);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.grid button small{display:block;color:var(--mut)}
+@media (max-width:560px){.btns{gap:4px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<header><div class="ico" role="img" aria-label="Warm candlelit living room"></div><h1>Communication Library</h1><div class="rule"></div><p>Part 4: Communication, Charisma, Networking &amp; Executive Presence. Speak clearly, listen well, and carry yourself with calm confidence.</p></header>
+<nav id="nav" role="tablist" aria-label="Categories"></nav>
+<main id="main"></main>
+<script>
+const T=[
+{i:"🗣",n:"Fundamentals",c:"communication skills",a:[
+["1. Communication Fundamentals","Learn the basics before trying to be charismatic. Ask yourself: How can I express what I think clearly without becoming rude or apologizing for existing?",["Communication skills","Active listening","Assertive communication","Passive communication","Aggressive communication","Passive-aggressive communication","Emotional intelligence","Conflict resolution","Nonviolent communication (NVC)"]],
+["2. Speaking Clearly","Practice: Instead of giving one-word answers, learn to answer in complete thoughts. Instead of “Yeah.” try “Yeah, I agree because…”",["How to organize your thoughts before speaking","Speaking concisely","Eliminating filler words (“um,” “like,” “you know”)","Speaking with confidence even when nervous","Storytelling","Giving examples","Asking good questions","Practice: answer in complete thoughts instead of one-word answers"]]]},
+{i:"👂",n:"Listening",c:"conversation",a:[
+["7. Listening","Great communicators listen more than they speak.",["Reflective listening","Active listening","Clarifying questions","Paraphrasing","Not interrupting","Remembering details"]],
+["8. Asking Better Questions","Instead of asking “How are you?” learn questions like these. They create richer conversations.",["“What project are you excited about lately?”","“What got you interested in that?”","“What was the hardest part?”","Practice: swap “How are you?” for a richer question"]]]},
+{i:"🎙",n:"Voice",c:"voice and speaking",a:[
+["3. Tone of Voice","Most communication is influenced by how you say something, not just the words.",["Vocal variety","Pace","Volume","Pausing","Articulation","Projection","Calm speaking","Speaking under pressure","Practice speaking slightly slower","Practice speaking clearly","Practice speaking intentionally"]]]},
+{i:"😊",n:"Body language",c:"body language",a:[
+["4. Body Language","Learn: how people unconsciously communicate confidence.",["Open body language","Closed body language","Eye contact","Hand gestures","Personal space","Posture","Walking confidently","Facial expressions"]],
+["5. First Impressions","Study: how people form impressions within seconds.",["Appearance","Smile","Handshake (where culturally appropriate)","Voice","Energy","Confidence","Professional introductions"]]]},
+{i:"🤝",n:"Networking",c:"networking",a:[
+["9. Small Talk","",["How to start conversations","How to continue conversations","How to end conversations gracefully","Conversation topics","Reading the room"]],
+["10. Deep Conversations","Study how to discuss these without becoming intrusive.",["Dreams","Values","Experiences","Goals","Life lessons","Discussing deep topics without becoming intrusive"]],
+["11. Networking","Networking isn’t collecting business cards. It’s building genuine relationships.",["Professional networking","Following up","Maintaining relationships","Giving before asking","Remembering names","Introducing people","Building your reputation"]],
+["22. Presence: Networking events","",["Introducing yourself","Joining conversations","Exchanging contact information appropriately"]]]},
+{i:"💼",n:"Workplace",c:"workplace communication",a:[
+["12. Workplace Communication","",["Meeting etiquette","Giving updates","Asking for help","Giving feedback","Receiving criticism","Presenting ideas","Speaking in meetings","Working with difficult colleagues","Managing disagreements respectfully"]],
+["22. Presence: Job interviews","",["Answering behavioral questions","Asking thoughtful questions","Following up professionally"]],
+["22. Presence: Team meetings","",["Contributing without dominating","Listening actively","Summarizing key points"]],
+["22. Presence: Difficult clients","",["Staying calm","Clarifying expectations","Focusing on solutions"]]]},
+{i:"📧",n:"Writing",c:"professional writing",a:[
+["12. Workplace Communication: written","From the Workplace Communication list.",["Professional emails","Professional messaging"]],
+["18. Social Etiquette: written","From the Social Etiquette list.",["Thank-you messages"]]]},
+{i:"⚖",n:"Conflict",c:"conflict resolution",a:[
+["14. Difficult Conversations","",["How to apologize sincerely","How to disagree respectfully","How to negotiate","How to express disappointment calmly","How to de-escalate conflict","How to stay calm when someone is emotional"]]]},
+{i:"🚧",n:"Boundaries",c:"healthy boundaries",a:[
+["13. Boundaries","Future you is kind, not a people pleaser.",["Saying no politely","Setting boundaries","Protecting your time","Handling guilt","Recognizing manipulation","Recognizing healthy relationships"]]]},
+{i:"🎯",n:"Negotiation",c:"persuasion",a:[
+["15. Persuasion & Influence","Study ethical persuasion rather than manipulation.",["Building trust","Reciprocity","Social proof","Framing ideas","Negotiation","Finding win-win solutions"]]]},
+{i:"👑",n:"Exec presence",c:"executive presence",a:[
+["16. Executive Presence","The quality that makes someone seem calm, capable, and trustworthy. It includes:",["Composure","Clear communication","Professional appearance","Confidence without arrogance","Keeping commitments","Taking responsibility","Making decisions thoughtfully","Remaining calm during pressure"]],
+["21. Confidence Without Arrogance","Your future self doesn’t try to prove she’s smart.",["She asks thoughtful questions","She admits when she doesn’t know something","She stays curious","She gives credit to others","She lets her actions build her reputation"]],
+["23. Communication Habits of Your Future Self","",["Instead of “I’m so stupid.” say “I don’t know yet, but I can learn.”","Instead of interrupting, wait until the other person finishes","Instead of talking to fill silence, be comfortable with short pauses","Instead of trying to impress everyone, focus on building genuine trust","Instead of reacting immediately when upset, pause, think, then respond","Instead of saying “yes” to everything, say “I appreciate you asking, but I won’t be able to commit to that.”"]]]},
+{i:"🍽",n:"Etiquette",c:"etiquette",a:[
+["17. Professional Etiquette","",["Business dining etiquette","Introductions","Dress codes","Meeting etiquette","Phone etiquette","Video call etiquette","Gift-giving customs (when appropriate)","Respecting cultural differences"]],
+["18. Social Etiquette","",["Hosting guests","Being a guest","Table manners","Respectful conversation","Thank-you messages","RSVP etiquette","Punctuality","Personal hygiene in social settings"]],
+["22. Presence: Formal dinners","",["Basic table etiquette","Conversation balance","Respecting hosts"]]]},
+{i:"🧠",n:"Emotional IQ",c:"emotional intelligence",a:[
+["6. Emotional Intelligence","One of the biggest differences between mature and immature people. Practice asking “What emotion is this person feeling?” instead of “What are they saying?”",["Self-awareness","Self-regulation","Empathy","Social awareness","Relationship management","Practice: ask “What emotion is this person feeling?”"]],
+["19. Reading People","Not to judge them, to understand them better.",["Basic personality differences","Communication styles","Motivations","Body language cues (clues, not proof)","Signs someone is engaged or uncomfortable","How culture can influence communication"]]]},
+{i:"🔍",n:"Psychology",c:"psychology",a:[
+["20. Psychology for Better Relationships","This helps you understand yourself and others more compassionately.",["Attachment styles","Habit formation","Cognitive biases","Motivation","Decision-making","Emotional regulation","Influence of stress on behavior","Why people procrastinate","How habits are built"]]]},
+{i:"🎤",n:"Public speaking",c:"public speaking",a:[
+["22. Presence: Public speaking","",["Managing nerves","Structuring a speech","Connecting with the audience"]]]},
+{i:"🌍",n:"Cross-cultural",c:"cross-cultural communication",a:[
+["Culture across the guide","Items from Reading People, First Impressions and Etiquette.",["How culture can influence communication","Respecting cultural differences","Handshake (where culturally appropriate)","Gift-giving customs (when appropriate)"]]]}
+];
+let S={},cur=-1;
+try{S=JSON.parse(localStorage.getItem("commLib")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("commLib",JSON.stringify(S))}catch(e){}};
+const q=s=>encodeURIComponent(s.replace(/[“”"]/g,""));
+const web=(s,c)=>"https://www.google.com/search?q="+q(s+" "+c);
+const vid=(s,c)=>"https://www.youtube.com/results?search_query="+q(s+" "+c+" tutorial");
+const cnt=t=>{let d=0,n=0;T[t].a.forEach((a,x)=>a[2].forEach((_,y)=>{n++;if(S[t+"."+x+"."+y])d++}));return[d,n]};
+const tot=()=>T.reduce((r,_,t)=>{const c=cnt(t);return[r[0]+c[0],r[1]+c[1]]},[0,0]);
+const e=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const links=(s,c)=>`<span class="btns"><a class="b" target="_blank" rel="noopener" href="${web(s,c)}" aria-label="Search web" title="Search web">🔍</a><a class="b" target="_blank" rel="noopener" href="${vid(s,c)}" aria-label="Find videos" title="Find videos">▶</a></span>`;
+function nav(){document.getElementById("nav").innerHTML=`<button role="tab" aria-selected="${cur<0}" data-t="-1">🏠 Start</button>`+T.map((t,i)=>{const c=cnt(i);return`<button role="tab" aria-selected="${cur==i}" data-t="${i}">${t.i} ${t.n}<small>${c[0]}/${c[1]}</small></button>`}).join("")}
+function home(){const g=tot(),p=Math.round(g[0]/g[1]*100);
+return`<div class="card"><p class="big">This is one of the highest-ROI skills you can develop.</p>
+<p>People often assume successful people are simply “good at talking.” In reality, they’re good at understanding people, communicating clearly, and adjusting their style to the situation.</p>
+<p>Your future self isn’t the loudest person in the room. She’s the person others remember because she makes people feel respected, understood, and confident in her.</p>
+<p>Think of this as learning the “social operating system” of successful adults.</p></div>
+<div class="card"><h3>Your progress: ${g[0]} of ${g[1]} skills (${p}%)</h3><div class="bar"><i style="width:${p}%"></i></div>
+<p style="color:var(--mut);margin:0">Pick a folder below. Every skill has a checkbox, a web search and a video search.</p>
+<div class="grid">${T.map((t,i)=>{const c=cnt(i);return`<button data-t="${i}">${t.i} ${t.n}<small>${c[0]} of ${c[1]} done</small></button>`}).join("")}</div></div>
+<div class="card"><h3>One skill that multiplies all the others</h3>
+<p>If there is one communication habit to practice every day, it’s this:</p><p class="note"><b>Replace the need to sound impressive with the desire to understand.</b></p>
+<p>People who leave the strongest positive impression are often those who are genuinely curious. They ask thoughtful questions, listen carefully, and respond with intention rather than rushing to speak. That habit strengthens friendships, professional relationships, leadership, and networking all at once.</p></div>
+<div class="card"><h3>Next pillar</h3><p>Appearance, Style, Grooming, and Personal Branding: color analysis, body proportions, wardrobe building, fabrics, tailoring, makeup, accessories, fragrances, hairstyles, and creating a polished image that matches the life you’re building.</p>
+<button class="b" id="rs">Reset all checkmarks</button></div>`}
+function tab(t){const T0=T[t],c=cnt(t),p=Math.round(c[0]/c[1]*100);
+return`<div class="top"><h2>${T0.i} ${T0.n}</h2>${links(T0.n+" ("+T0.c+")","")}</div>
+<div class="bar"><i style="width:${p}%"></i></div><p style="margin:-6px 0 14px;color:var(--mut)">${c[0]} of ${c[1]} done</p>`+
+T0.a.map((a,x)=>`<section class="area"><div class="ah"><h3>${e(a[0])}</h3>${links(a[0].replace(/^\d+\.\s*/,""),T0.c)}</div>${a[1]?`<div class="note">${e(a[1])}</div>`:""}`+
+a[2].map((s,y)=>{const k=t+"."+x+"."+y;return`<div class="row${S[k]?" d":""}"><label><input type="checkbox" data-k="${k}" ${S[k]?"checked":""}><span>${e(s)}</span></label>${links(s,T0.c)}</div>`}).join("")+`</section>`).join("")}
+function draw(){nav();document.getElementById("main").innerHTML=cur<0?home():tab(cur)}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-t]");if(b){cur=+b.dataset.t;draw();scrollTo(0,0)}
+if(ev.target.id=="rs"){if(ev.target.dataset.s){S={};save();draw()}else{ev.target.dataset.s=1;ev.target.textContent="Tap again to clear all checkmarks"}}});
+document.addEventListener("change",ev=>{const k=ev.target.dataset.k;if(k){S[k]=ev.target.checked;save();const y=scrollY;draw();scrollTo(0,y)}});
+draw();
+</script>
+</body>
+</html>
